@@ -1,7 +1,7 @@
 Package: perfinr
 Type: Package
 Title: Personal Finance Calculations for the Field Manual
-Version: 0.0.0.9000
+Version: 0.0.0.9001
 Authors@R: 
     person("Martin", "Frigaard", , "mjfrigaard@pm.me", role = c("aut", "cre"))
 Description: Small, tested functions for the calculations in the personal

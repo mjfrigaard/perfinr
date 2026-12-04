@@ -4,12 +4,12 @@
 \alias{ef_growth}
 \title{Emergency fund balance after interest}
 \usage{
-ef_growth(balance, apy, months)
+ef_growth(balance, annual_rate, months)
 }
 \arguments{
 \item{balance}{Starting balance.}
 
-\item{apy}{Annual percentage yield, as a decimal.}
+\item{annual_rate}{Annual interest rate, as a decimal.}
 
 \item{months}{Number of months.}
 }
@@ -17,12 +17,12 @@ ef_growth(balance, apy, months)
 A numeric vector of balances.
 }
 \description{
-Grows a balance at an annual percentage yield (APY) for a number of
+Compounds a balance monthly at \code{annual_rate / 12} for a number of
 months. From the \emph{Emergency fund} chapter.
 }
 \examples{
-# $9,600 at 4\% APY for 12 months
-ef_growth(balance = 9600, apy = 0.04, months = 12)
+# $9,600 at a 4\% annual rate for 12 months
+ef_growth(balance = 9600, annual_rate = 0.04, months = 12)
 
 }
 \seealso{
