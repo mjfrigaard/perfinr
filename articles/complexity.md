@@ -57,10 +57,10 @@ Any function or R6 class whose name never appears in a file under
 `tests/` is listed below.
 
 - `annuity_factor`
-- `check_positive`
+- `check_numeric`
 - `pay_frequencies`
 - `check_frequency`
-- `check_numeric`
+- `check_positive`
 
 This list comes from a name match, not line coverage. A function called
 only through another function is listed, and so is a Shiny module tested
