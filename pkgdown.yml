@@ -3,12 +3,13 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   budgeting: budgeting.html
+  articles/complexity: complexity.html
   emergency-fund: emergency-fund.html
   income: income.html
   managing-debt: managing-debt.html
   perfinr: perfinr.html
   tracking-spending: tracking-spending.html
-last_built: 2026-11-25T14:27Z
+last_built: 2026-12-04T17:15Z
 urls:
   reference: https://mjfrigaard.github.io/perfinr/reference
   article: https://mjfrigaard.github.io/perfinr/articles
