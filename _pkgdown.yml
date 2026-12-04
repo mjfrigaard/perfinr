@@ -45,6 +45,10 @@ articles:
   - budgeting
   - managing-debt
   - emergency-fund
+- title: Code health
+  navbar: Code health
+  contents:
+  - articles/complexity
 
 reference:
 - title: Foundations

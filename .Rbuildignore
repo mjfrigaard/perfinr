@@ -11,3 +11,4 @@
 ^dev$
 ^\.github$
 ^README\.Rmd$
+^vignettes/articles$
