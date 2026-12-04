@@ -25,7 +25,7 @@ Each function answers one of the four questions:
 | [`monthly_contribution_needed()`](https://mjfrigaard.github.io/perfinr/reference/monthly_contribution_needed.md) | monthly savings needed to meet a deadline, rounded up | whole dollars |
 | [`ef_growth()`](https://mjfrigaard.github.io/perfinr/reference/ef_growth.md) | balance after interest | dollars |
 
-All four are vectorized. The `apy` argument in
+All four are vectorized. The `annual_rate` argument in
 [`ef_growth()`](https://mjfrigaard.github.io/perfinr/reference/ef_growth.md)
 follows the decimal convention from
 [perfinr](https://mjfrigaard.github.io/perfinr/articles/perfinr.md), so
@@ -161,24 +161,24 @@ The bar below shows the balance after a year: the original deposit, plus
 a thin slice of interest on the end.
 
 ![Bar model: a single bar after 12 months. A long bluish green block is
-the \$9,600 balance, and a thin blue block on the end is \$384 of
+the \$9,600 balance, and a thin blue block on the end is \$391 of
 interest, for a total just under
 \$10,000.](../reference/figures/emergency-fund-ef-growth-bar-model.png)
 
-\$9,600 at 4% APY for 12 months: your balance plus interest
+\$9,600 at a 4% annual rate for 12 months: your balance plus interest
 
 [`ef_growth()`](https://mjfrigaard.github.io/perfinr/reference/ef_growth.md)
-multiplies the balance by `(1 + apy)` once per year, using a fraction of
-a year for partial periods:
+compounds monthly: it multiplies the balance by `(1 + annual_rate / 12)`
+once for each month:
 
 ``` r
 
-grown <- ef_growth(balance = target, apy = 0.04, months = 12)
+grown <- ef_growth(balance = target, annual_rate = 0.04, months = 12)
 grown
-#> [1] 9984
+#> [1] 9991.119
 ```
 
-The fund grows to \$9,984, which is \$384 of interest. That won’t change
+The fund grows to \$9,991, which is \$391 of interest. That won’t change
 the timeline much, but it can cover a small car repair without touching
 the fund itself.
 
@@ -260,8 +260,9 @@ from \$700 to \$350.
 > - `monthly_contribution` and `months` must be greater than 0. A zero
 >   stops with an error instead of returning `Inf`.
 > - [`ef_growth()`](https://mjfrigaard.github.io/perfinr/reference/ef_growth.md)
->   assumes the APY stays fixed and nothing goes in or out during the
->   period. Pass the APY as a decimal (`0.04`), not a percent (`4`).
+>   assumes the rate stays fixed, interest compounds monthly, and
+>   nothing goes in or out during the period. Pass the rate as a decimal
+>   (`0.04`), not a percent (`4`).
 
 ## Putting it together
 
@@ -290,7 +291,7 @@ plan_months <- months_to_ef_goal(
   monthly_contribution = plan_monthly
 )
 plan_share <- percent_of_income(expense = plan_monthly, income = 3200)
-plan_interest <- ef_growth(balance = plan_target, apy = 0.04, months = 12) - plan_target
+plan_interest <- ef_growth(balance = plan_target, annual_rate = 0.04, months = 12) - plan_target
 data.frame(
   step = c("target", "monthly contribution", "months to goal",
            "percent of take home pay", "first year of interest"),
@@ -301,14 +302,14 @@ data.frame(
 #> 2     monthly contribution  467.0
 #> 3           months to goal   18.0
 #> 4 percent of take home pay   14.6
-#> 5   first year of interest  384.0
+#> 5   first year of interest  391.1
 ```
 
 Saving \$467 a month takes 14.6% of the paycheck. Feeding that
 contribution back into
 [`months_to_ef_goal()`](https://mjfrigaard.github.io/perfinr/reference/months_to_ef_goal.md)
 returns 18 months, which confirms the plan meets the deadline. Once the
-fund is full, a year in a HYSA adds \$384 without any new deposits.
+fund is full, a year in a HYSA adds \$391 without any new deposits.
 [Automating
 Savings](https://mjfrigaard.github.io/perfinr/articles/automating-savings.md)
 covers setting up the monthly transfer, and [High-Yield Savings

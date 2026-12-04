@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">perfinr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -125,7 +125,7 @@
 </tr>
 </tbody>
 </table>
-<p>All four are vectorized. The <code>apy</code> argument in <code><a href="../reference/ef_growth.html">ef_growth()</a></code> follows the decimal convention from <a href="perfinr.html">perfinr</a>, so <code>0.04</code> is 4%.</p>
+<p>All four are vectorized. The <code>annual_rate</code> argument in <code><a href="../reference/ef_growth.html">ef_growth()</a></code> follows the decimal convention from <a href="perfinr.html">perfinr</a>, so <code>0.04</code> is 4%.</p>
 </section><section class="level2"><h2 id="how-big-should-the-fund-be">How big should the fund be?<a class="anchor" aria-label="anchor" href="#how-big-should-the-fund-be"></a>
 </h2>
 <p>The standard target is 3 to 6 months of essential expenses: housing, groceries, utilities, transportation, health insurance, and minimum debt payments. Dining out and subscriptions don’t count, because those are the first things to go in a real emergency. The book’s example is a first job with $2,400 a month in essential expenses.</p>
@@ -198,17 +198,17 @@
 <p>A high yield savings account (HYSA) pays interest on the fund. Savings accounts advertise an APY (annual percentage yield), which is what the money earns in a year with monthly compounding already included. A higher APY means the fund grows faster. The book’s example leaves a full $9,600 fund untouched for 12 months at 4% APY, close to what top HYSAs paid in late 2026.</p>
 <p>The bar below shows the balance after a year: the original deposit, plus a thin slice of interest on the end.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img src="../reference/figures/emergency-fund-ef-growth-bar-model.png" alt="Bar model: a single bar after 12 months. A long bluish green block is the $9,600 balance, and a thin blue block on the end is $384 of interest, for a total just under $10,000."></p>
-<figcaption>$9,600 at 4% APY for 12 months: your balance plus interest</figcaption></figure>
+<figure><p><img src="../reference/figures/emergency-fund-ef-growth-bar-model.png" alt="Bar model: a single bar after 12 months. A long bluish green block is the $9,600 balance, and a thin blue block on the end is $391 of interest, for a total just under $10,000."></p>
+<figcaption>$9,600 at a 4% annual rate for 12 months: your balance plus interest</figcaption></figure>
 </div>
-<p><code><a href="../reference/ef_growth.html">ef_growth()</a></code> multiplies the balance by <code>(1 + apy)</code> once per year, using a fraction of a year for partial periods:</p>
+<p><code><a href="../reference/ef_growth.html">ef_growth()</a></code> compounds monthly: it multiplies the balance by <code>(1 + annual_rate / 12)</code> once for each month:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">grown</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ef_growth.html">ef_growth</a></span><span class="op">(</span>balance <span class="op">=</span> <span class="va">target</span>, apy <span class="op">=</span> <span class="fl">0.04</span>, months <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">grown</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ef_growth.html">ef_growth</a></span><span class="op">(</span>balance <span class="op">=</span> <span class="va">target</span>, annual_rate <span class="op">=</span> <span class="fl">0.04</span>, months <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
 <span><span class="va">grown</span></span>
-<span><span class="co">#&gt; [1] 9984</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 9991.119</span></span></code></pre></div>
 </div>
-<p>The fund grows to $9,984, which is $384 of interest. That won’t change the timeline much, but it can cover a small car repair without touching the fund itself.</p>
+<p>The fund grows to $9,991, which is $391 of interest. That won’t change the timeline much, but it can cover a small car repair without touching the fund itself.</p>
 </section><section class="level2"><h2 id="variations">Variations<a class="anchor" aria-label="anchor" href="#variations"></a>
 </h2>
 <p>The book’s build chart compares three monthly contributions toward the same $9,600 target, starting from an empty account.</p>
@@ -265,7 +265,7 @@
 <li>
 <code>monthly_contribution</code> and <code>months</code> must be greater than 0. A zero stops with an error instead of returning <code>Inf</code>.</li>
 <li>
-<code><a href="../reference/ef_growth.html">ef_growth()</a></code> assumes the APY stays fixed and nothing goes in or out during the period. Pass the APY as a decimal (<code>0.04</code>), not a percent (<code>4</code>).</li>
+<code><a href="../reference/ef_growth.html">ef_growth()</a></code> assumes the rate stays fixed, interest compounds monthly, and nothing goes in or out during the period. Pass the rate as a decimal (<code>0.04</code>), not a percent (<code>4</code>).</li>
 </ul>
 </blockquote>
 </div>
@@ -286,7 +286,7 @@
 <span>  monthly_contribution <span class="op">=</span> <span class="va">plan_monthly</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">plan_share</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/percent_of_income.html">percent_of_income</a></span><span class="op">(</span>expense <span class="op">=</span> <span class="va">plan_monthly</span>, income <span class="op">=</span> <span class="fl">3200</span><span class="op">)</span></span>
-<span><span class="va">plan_interest</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ef_growth.html">ef_growth</a></span><span class="op">(</span>balance <span class="op">=</span> <span class="va">plan_target</span>, apy <span class="op">=</span> <span class="fl">0.04</span>, months <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">-</span> <span class="va">plan_target</span></span>
+<span><span class="va">plan_interest</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ef_growth.html">ef_growth</a></span><span class="op">(</span>balance <span class="op">=</span> <span class="va">plan_target</span>, annual_rate <span class="op">=</span> <span class="fl">0.04</span>, months <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">-</span> <span class="va">plan_target</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  step <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"target"</span>, <span class="st">"monthly contribution"</span>, <span class="st">"months to goal"</span>,</span>
 <span>           <span class="st">"percent of take home pay"</span>, <span class="st">"first year of interest"</span><span class="op">)</span>,</span>
@@ -297,9 +297,9 @@
 <span><span class="co">#&gt; 2     monthly contribution  467.0</span></span>
 <span><span class="co">#&gt; 3           months to goal   18.0</span></span>
 <span><span class="co">#&gt; 4 percent of take home pay   14.6</span></span>
-<span><span class="co">#&gt; 5   first year of interest  384.0</span></span></code></pre></div>
+<span><span class="co">#&gt; 5   first year of interest  391.1</span></span></code></pre></div>
 </div>
-<p>Saving $467 a month takes 14.6% of the paycheck. Feeding that contribution back into <code><a href="../reference/months_to_ef_goal.html">months_to_ef_goal()</a></code> returns 18 months, which confirms the plan meets the deadline. Once the fund is full, a year in a HYSA adds $384 without any new deposits. <a href="automating-savings.html">Automating Savings</a> covers setting up the monthly transfer, and <a href="high-yield-accounts.html">High-Yield Savings Accounts</a> covers choosing the account.</p>
+<p>Saving $467 a month takes 14.6% of the paycheck. Feeding that contribution back into <code><a href="../reference/months_to_ef_goal.html">months_to_ef_goal()</a></code> returns 18 months, which confirms the plan meets the deadline. Once the fund is full, a year in a HYSA adds $391 without any new deposits. <a href="automating-savings.html">Automating Savings</a> covers setting up the monthly transfer, and <a href="high-yield-accounts.html">High-Yield Savings Accounts</a> covers choosing the account.</p>
 </section><section class="level2"><h2 id="call-stack">Call stack<a class="anchor" aria-label="anchor" href="#call-stack"></a>
 </h2>
 <p><code><a href="../reference/months_to_ef_goal.html">months_to_ef_goal()</a></code> checks its inputs before it counts months. The tree below comes from <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>. <code>call_tree_dir()</code> parses the files in <code>R/</code> without running them.</p>
